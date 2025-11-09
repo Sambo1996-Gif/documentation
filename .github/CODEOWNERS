@@ -1,21 +1,21 @@
 * @npm/cli-team
 
 # Content
-/.github/CODEOWNERS   @MylesBorins @monishcm @lukekarrys
-/content/             @MylesBorins @monishcm @lukekarrys
-/src/                 @MylesBorins @monishcm @lukekarrys
-/static/              @MylesBorins @monishcm @lukekarrys
-/CONTENT-MODEL.md     @MylesBorins @monishcm @lukekarrys
+/.github/CODEOWNERS   @leobalter @npm/cli-team
+/content/             @leobalter @npm/cli-team
+/src/                 @leobalter @npm/cli-team
+/static/              @leobalter @npm/cli-team
+/CONTENT-MODEL.md     @leobalter @npm/cli-team
 
 # Policies
-/content/policies/    @MylesBorins
-/CODE_OF_CONDUCT.md   @MylesBorins
+/content/policies/    @leobalter
+/CODE_OF_CONDUCT.md   @leobalter
 
 # Licensing
-/.reuse/              @MylesBorins @lukekarrys
-/LICENSES/            @MylesBorins
-/LICENSE              @MylesBorins
-/LICENSE-CODE         @MylesBorins
+/.reuse/              @leobalter @npm/cli-team
+/LICENSES/            @leobalter
+/LICENSE              @leobalter
+/LICENSE-CODE         @leobalter
 
 # CLI
 /content/cli/         @npm/cli-team

@@ -6,19 +6,34 @@ import usePage from '../hooks/use-page'
 
 const TableOfContentsItems = ({items, depth}) => (
   <>
-    {items.map(item => (
+    {items.map((item, index) => (
       <React.Fragment key={item.title}>
-        <NavList.Item href={item.url} sx={{pl: depth > 1 ? 4 : 2}}>
+        <NavList.Item
+          href={item.url}
+          aria-label={`${item.title}, ${index + 1} of ${items.length}`}
+          aria-labelledby={null}
+        >
           {item.title}
+          {item.items ? (
+            <NavList.SubNav>
+              <TableOfContentsItems items={item.items} depth={depth + 1} />
+            </NavList.SubNav>
+          ) : null}
         </NavList.Item>
-        {item.items ? <TableOfContentsItems items={item.items} depth={depth + 1} /> : null}
       </React.Fragment>
     ))}
   </>
 )
 
 const TableOfContents = ({'aria-labelledby': ariaLabelledBy, items, depth = 1, ...props}) => (
-  <NavList aria-labelledby={ariaLabelledBy} {...props}>
+  <NavList
+    aria-labelledby={ariaLabelledBy}
+    {...props}
+    sx={{
+      textDecoration: 'underline',
+      ...props.sx,
+    }}
+  >
     <TableOfContentsItems items={items} depth={depth} />
   </NavList>
 )
@@ -53,6 +68,11 @@ export const Mobile = withTableOfContents(({items}) => {
             borderBottomWidth: open ? 1 : 0,
             borderBottomLeftRadius: open ? 0 : 2,
             borderBottomRightRadius: open ? 0 : 2,
+            '&:focus-visible': {
+              outline: '2px solid',
+              outlineColor: '-webkit-focus-ring-color',
+              outlineOffset: '1px',
+            },
           }}
           leadingIcon={open ? ChevronDownIcon : ChevronRightIcon}
         >
@@ -76,14 +96,14 @@ export const Desktop = withTableOfContents(({items}) => (
       maxHeight: `calc(100vh - ${SCROLL_MARGIN_TOP}px)`,
     }}
   >
-    <Heading as="h3" sx={{fontSize: 1, display: 'inline-block', fontWeight: 'bold'}} id="toc-heading">
+    <Heading as="h2" sx={{fontSize: 1, display: 'inline-block', fontWeight: 'bold'}} id="toc-heading">
       Table of contents
     </Heading>
     <Box
       sx={{
         // extra pixels to account for table of contents title height
         maxHeight: `calc(100% - 24px)`,
-        overflowY: 'scroll',
+        overflowY: 'auto',
       }}
     >
       <TableOfContents aria-labelledby="toc-heading" items={items} sx={{ml: -2}} />
